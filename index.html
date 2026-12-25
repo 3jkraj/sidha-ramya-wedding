@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIDHA &amp; RAMYA — Shubha Vivaha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream:#fbf3ee; --bg-peach:#f1d8d4; --maroon:#4a1414;
+      --gold:#b8893b; --gold-light:#e5c485; --ink:#3b2419;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      position:relative;
+      isolation:isolate;
+      font-family:'Cormorant Garamond',Georgia,serif; color:var(--ink);
+      background:#f7efe6;
+      overflow-x:hidden; min-height:100vh;
+    }
+    body::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      background:
+        linear-gradient(rgba(251,243,238,.42),rgba(251,243,238,.55)),
+        url("images/temple_2.jpg") center top/cover no-repeat;
+      pointer-events:none;
+    }
+    body.doors-locked { overflow:hidden; height:100vh; }
+
+    .door-overlay {
+      position:fixed; inset:0; z-index:100; display:flex; perspective:1800px;
+      cursor:pointer; background:transparent;
+      transition:visibility .1s linear 3.1s, opacity .8s ease 2.5s;
+    }
+    .door-overlay.open { pointer-events:none; opacity:0; visibility:hidden; }
+    .door-panel {
+      position:relative; width:50%; height:100%; transform-style:preserve-3d;
+      backface-visibility:hidden; will-change:transform;
+      transition:transform 3.2s cubic-bezier(.38,.02,.18,1);
+      background-image:linear-gradient(rgba(55,20,5,.08),rgba(55,20,5,.08)),url("images/temple_2.jpg");
+      background-repeat:no-repeat;
+      background-size:200% 100%;
+      box-shadow:inset 0 0 60px rgba(0,0,0,.72);
+    }
+    .door-panel.left {
+      transform-origin:left center; border-right:2px solid #2b1206;
+      background-position:left center;
+    }
+    .door-panel.right {
+      transform-origin:right center; border-left:2px solid #2b1206;
+      background-position:right center;
+    }
+    .door-panel::before {
+      content:""; position:absolute; inset:24px; border:2px solid rgba(184,137,59,.42);
+      border-radius:4px; box-shadow:inset 0 0 24px rgba(0,0,0,.55); pointer-events:none;
+    }
+    .door-seam-glow {
+      position:absolute; top:0; bottom:0; width:4px;
+      background:linear-gradient(180deg,transparent,rgba(229,196,133,.75),transparent); pointer-events:none;
+    }
+    .door-panel.left .door-seam-glow { right:0; }
+    .door-panel.right .door-seam-glow { left:0; }
+    .stud { display:none !important; }
+    .door-overlay.open .door-panel.left { transform:rotateY(-115deg); }
+    .door-overlay.open .door-panel.right { transform:rotateY(115deg); }
+
+    .door-plaque {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      width:min(90vw,500px); padding:clamp(28px,5vw,44px) clamp(20px,4vw,36px);
+      background:rgba(45,11,14,.88); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      border:1.5px solid var(--gold-light); border-radius:18px;
+      box-shadow:0 24px 64px rgba(0,0,0,.65),inset 0 0 0 4px rgba(184,137,59,.2);
+      text-align:center; color:var(--gold-light); z-index:10;
+      transition:opacity 1.1s ease .35s,transform 1.4s cubic-bezier(.4,0,.2,1) .35s;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    .door-overlay.open .door-plaque { opacity:0; transform:translate(-50%,-50%) scale(.92); pointer-events:none; }
+    .door-plaque .namam-frame { margin-bottom:14px; padding:0; background:transparent; }
+    .namam-frame {
+      padding:0; border:0; border-radius:0;
+      background:transparent; box-shadow:none; margin-bottom:18px;
+    }
+    .door-plaque .namam-frame { padding:6px 8px; background:rgba(255,255,255,.92); }
+    .namam {
+      width:24px; height:40px; border-left:7px solid #fff; border-right:7px solid #fff;
+      border-bottom:7px solid #fff; border-radius:0 0 18px 18px; position:relative;
+      background:transparent; box-shadow:0 0 0 1px rgba(184,137,59,.5);
+    }
+    .door-plaque .namam { width:18px; height:30px; border-left-width:5px; border-right-width:5px; border-bottom-width:5px; }
+    .namam::after {
+      content:""; position:absolute; left:50%; top:0; bottom:4px; width:4px;
+      transform:translateX(-50%); background:#c62828; border-radius:2px;
+    }
+    .plaque-names {
+      font-family:'Great Vibes',cursive; font-size:clamp(3rem,8vw,4.6rem); font-weight:400;
+      color:var(--gold-light); text-shadow:0 2px 14px rgba(229,196,133,.42); line-height:1.05;
+      letter-spacing:.02em; margin:8px 0 12px;
+    }
+    .plaque-names span { font-size:.72em; color:#d4ad62; }
+    .plaque-sub {
+      font-family:'Cinzel',serif; font-size:clamp(.7rem,2.2vw,.85rem); letter-spacing:.24em;
+      color:rgba(255,244,224,.9); margin-bottom:24px;
+    }
+    .knocker-btn {
+      background:transparent; border:none; cursor:pointer; display:flex; flex-direction:column;
+      align-items:center; gap:14px; padding:8px 16px; color:var(--gold-light); outline:none;
+    }
+    .knocker-ring {
+      width:48px; height:48px; border-radius:50%; border:5px solid var(--gold-light);
+      box-shadow:0 0 18px rgba(229,196,133,.65),inset 0 0 10px rgba(229,196,133,.4);
+      position:relative; animation:ringGlow 2.4s ease-in-out infinite;
+    }
+    .knocker-ring::before {
+      content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+      width:14px; height:14px; border-radius:50%;
+      background:radial-gradient(circle at 35% 30%,#fff2c6,#b8893b);
+      box-shadow:0 2px 6px rgba(0,0,0,.5);
+    }
+    @keyframes ringGlow {
+      0%,100% { transform:scale(1); box-shadow:0 0 14px rgba(229,196,133,.5),inset 0 0 8px rgba(229,196,133,.3); }
+      50% { transform:scale(1.07); box-shadow:0 0 26px rgba(255,226,150,.9),inset 0 0 12px rgba(255,226,150,.5); }
+    }
+    .tap-label { font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:.24em; color:rgba(255,244,224,.92); }
+
+    .bells {
+      display:none !important;
+    }
+    .petals { position:fixed; inset:0; pointer-events:none; z-index:25; overflow:hidden; }
+    .petal { position:absolute; top:-24px; width:12px; height:8px; border-radius:100% 0 100% 0; background:radial-gradient(circle,#ffd6df,#e38ca3); opacity:.85; animation:fall linear infinite; }
+    @keyframes fall { 0% { transform:translate3d(0,-20px,0) rotate(0); } 100% { transform:translate3d(60px,108vh,0) rotate(420deg); } }
+
+    .border-strip {
+      position:fixed; left:0; right:0; bottom:0; height:28px; z-index:30;
+      background:repeating-radial-gradient(circle at 14px 14px,var(--gold) 0 4px,transparent 5px 14px),linear-gradient(90deg,#ead7be,#f7ebd9,#ead7be);
+      border-top:1.5px solid var(--gold);
+    }
+    .audio-btn {
+      position:fixed; right:18px; bottom:42px; z-index:40; width:48px; height:48px;
+      border-radius:50%; border:1.5px solid var(--gold); background:var(--maroon);
+      color:var(--gold-light); font-size:18px; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.28);
+    }
+
+    main { width:min(920px,calc(100% - clamp(64px,16vw,240px))); margin:0 auto; padding-bottom:84px; position:relative; z-index:10; }
+    section { position:relative; min-height:86vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:64px 16px; }
+    section:not(#hero)::after {
+      content:"";
+      position:absolute;
+      bottom:18px;
+      left:clamp(24px,8vw,120px);
+      right:clamp(24px,8vw,120px);
+      height:5px;
+      border-top:1px solid rgba(184,137,59,.52);
+      background:repeating-radial-gradient(circle at 8px 2px,rgba(184,137,59,.72) 0 1px,transparent 1.5px 8px);
+      pointer-events:none;
+    }
+
+    #hero {
+      --hero-bg-offset:0px;
+      position:relative;
+      left:50%;
+      width:100vw;
+      margin-left:-50vw;
+      min-height:100vh;
+      background:transparent;
+      overflow:hidden;
+      justify-content:center;
+      padding:clamp(48px,8vh,88px) 16px;
+    }
+    .script { font-family:'Great Vibes',cursive; font-size:clamp(2.2rem,5vw,3.4rem); color:var(--maroon); line-height:1.25; }
+    .monogram { font-family:'Cinzel',serif; font-size:clamp(3rem,8vw,5.2rem); letter-spacing:.14em; color:var(--gold); text-shadow:0 2px 10px rgba(184,137,59,.2); }
+    .names-hero {
+      font-family:'Cinzel',serif;
+      font-size:clamp(1.8rem,5vw,3.1rem);
+      letter-spacing:.18em;
+      margin-top:12px;
+      line-height:1.45;
+      color:#4a1414;
+      font-weight:600;
+      text-shadow:
+        0 2px 0 rgba(255,248,237,.95),
+        0 4px 14px rgba(74,20,20,.38);
+    }
+    .names-hero span { display:block; font-family:'Great Vibes',cursive; font-size:clamp(1.8rem,4vw,2.5rem); letter-spacing:0; color:var(--gold); }
+    .scroll-cue { margin-top:34px; padding:10px 24px; border:1px solid var(--gold); border-radius:999px; text-decoration:none; color:var(--maroon); font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:.2em; background:rgba(255,255,255,.45); animation:pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform:translateY(0); } 50% { transform:translateY(6px); } }
+
+    .parallax-box { width:100%; max-width:640px; padding:56px 24px; border-radius:20px; background:linear-gradient(rgba(251,246,240,.86),rgba(251,246,240,.94)),radial-gradient(circle at top,#e7be7c,#b97d3a 70%); border:1px solid rgba(184,137,59,.5); box-shadow:0 20px 44px rgba(59,36,25,.1); transform:translateY(calc((var(--scroll,0) - .5) * -32px)); transition:transform .08s linear; }
+    .card-photo { width:100%; border-radius:24px; overflow:hidden; background:rgba(255,255,255,.78); border:1.5px solid rgba(184,137,59,.55); box-shadow:0 22px 50px rgba(59,36,25,.16); }
+    .card-photo-wrap {
+      position:relative;
+      width:min(620px,100%);
+      padding:24px;
+      border-radius:30px;
+    }
+    .couple-section { position:relative; isolation:isolate; }
+    .couple-section::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:0;
+      background:url("images/temple_2.jpg") center/cover no-repeat;
+      filter:blur(5px);
+      opacity:.72;
+      transform:scale(1.03);
+      pointer-events:none;
+    }
+    .couple-section > * { position:relative; z-index:1; }
+    .card-photo .img-slot { aspect-ratio:4/3; background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 45%),linear-gradient(135deg,#f3d7c3,#e6b88a); display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--maroon); font-style:italic; padding:20px; }
+    .card-photo .caption { padding:22px 18px; background:rgba(255,255,255,.72); backdrop-filter:blur(3px); }
+    .banner { width:100%; padding:32px 16px; border-top:1.5px solid var(--gold); border-bottom:1.5px solid var(--gold); background:rgba(255,250,244,.8); border-radius:8px; }
+    .events { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; width:100%; }
+    .event-card {
+      background:
+        linear-gradient(rgba(255,250,244,.88),rgba(255,250,244,.92)),
+        url("images/temple_1.jpg") center/cover no-repeat;
+      border:1px solid rgba(184,137,59,.62);
+      border-radius:8px;
+      padding:32px 24px;
+      box-shadow:0 14px 32px rgba(59,36,25,.12);
+    }
+    .actions { margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .btn { padding:10px 16px; border:1px solid var(--gold); border-radius:999px; background:rgba(255,250,244,.72); color:var(--maroon); text-decoration:none; font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:.12em; cursor:pointer; }
+    .families { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; width:100%; margin-bottom:32px; }
+    .family-box { padding:24px 20px; border:1px solid rgba(184,137,59,.5); border-radius:16px; background:rgba(255,255,255,.72); box-shadow:0 10px 24px rgba(59,36,25,.06); }
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .8s ease,transform .8s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .toast { position:fixed; left:50%; bottom:48px; transform:translateX(-50%) translateY(20px); background:var(--maroon); color:var(--gold-light); padding:10px 18px; border-radius:999px; border:1px solid var(--gold); font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em; opacity:0; pointer-events:none; transition:.3s ease; z-index:50; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    @media(max-width:600px) {
+      main { width:calc(100% - 48px); }
+      .stud { width:18px; height:18px; }
+    }
+    .namam-icon {
+      display:block; width:68px; height:68px;
+      transform:scale(1.55); transform-origin:center;
+      filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));
+    }
+    .namam-frame img {
+      display:block; width:68px; height:68px; object-fit:contain;
+      transform:none; transform-origin:center; mix-blend-mode:multiply;
+    }
+  </style>
+</head>
+<body class="doors-locked">
+  <div class="door-overlay" id="doorOverlay" role="button" tabindex="0" aria-label="Tap to open the wedding doors">
+    <div class="door-panel left">
+      <div class="door-seam-glow"></div>
+      <div class="stud s1"></div><div class="stud s2"></div><div class="stud s3"></div>
+      <div class="stud s4"></div><div class="stud s5"></div><div class="stud s6"></div>
+    </div>
+    <div class="door-panel right">
+      <div class="door-seam-glow"></div>
+      <div class="stud s1"></div><div class="stud s2"></div><div class="stud s3"></div>
+      <div class="stud s4"></div><div class="stud s5"></div><div class="stud s6"></div>
+    </div>
+    <div class="door-plaque">
+      <div class="namam-frame"><img src="images/kumkum.jpg" alt="Kumkum namam emblem"></div>
+      <h2 class="plaque-names">Sidha <span>&amp;</span> Ramya</h2>
+      <p class="plaque-sub">SHUBHA VIVAHA · 26 · 11 · 2026</p>
+      <button type="button" class="knocker-btn" id="openDoorsBtn" aria-label="Open doors">
+        <span class="knocker-ring" aria-hidden="true"></span>
+        <span class="tap-label">TAP TO OPEN THE DOORS</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="bells" aria-hidden="true">
+    <div class="bell-wrap"><div class="bell-chain"></div><div class="bell"></div></div>
+    <div class="bell-wrap"><div class="bell-chain"></div><div class="bell"></div></div>
+    <div class="bell-wrap"><div class="bell-chain"></div><div class="bell"></div></div>
+  </div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="border-strip" aria-hidden="true"></div>
+  <button class="audio-btn" id="audioBtn" title="Toggle Tanpura Drone" aria-label="Toggle Tanpura Drone">♪</button>
+  <div class="toast" id="toast"></div>
+
+  <main>
+    <section id="hero">
+      <div class="namam-frame"><img src="images/kumkum.jpg" alt="Kumkum namam emblem"></div>
+      <div class="monogram">SR</div>
+      <h1 class="names-hero">SIDHA <span>and</span> RAMYA</h1>
+      <p style="letter-spacing:.28em;margin-top:10px;font-weight:600;color:var(--ink);">13 · 02 · 2027</p>
+      <a class="scroll-cue" href="#blessings">SCROLL ↓</a>
+    </section>
+
+    <section id="blessings" class="reveal">
+      <div class="parallax-box">
+        <p style="font-size:1.3rem;line-height:2.1;color:var(--maroon);">
+          ॥ ಶ್ರೀ ಆಂಜನೇಯಸ್ವಾಮಿ ಪ್ರಸನ್ನಃ ॥<br>
+          ॥ ಶ್ರೀ ಲಕ್ಷ್ಮೀ ದೇವೀ ಪ್ರಸನ್ನಃ ॥<br>
+          ॥ ಶ್ರೀ ರಂಗನಾಥ ಸ್ವಾಮಿ ಪ್ರಸನ್ನಃ ॥
+        </p>
+      </div>
+    </section>
+
+    <section class="reveal couple-section">
+      <div class="card-photo-wrap">
+        <div class="card-photo">
+          <div class="img-slot">
+            <img src="images/couple.jpg" alt="Sidha and Ramya" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+          </div>
+          <div class="caption">
+            <p style="letter-spacing:.22em;font-size:.85rem;font-family:'Cinzel',serif;color:var(--gold);">TOGETHER, A BEAUTIFUL BEGINNING</p>
+            <div class="script">Sidha &amp; Ramya</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <p style="letter-spacing:.25em;font-size:.9rem;font-family:'Cinzel',serif;color:var(--gold);">SHUBHA VIVAHA</p>
+      <p style="max-width:560px;margin:16px 0 22px;font-size:1.25rem;line-height:1.6;">Solicit your gracious presence with your family and friends on the auspicious occasion of the marriage of their daughter</p>
+      <div class="script">Ramya</div>
+      <p style="font-size:1rem;opacity:.88;">(D/o Smt. Lakshmi &amp; Sri C. Suresh)</p>
+      <p style="font-family:'Cinzel',serif;margin:16px 0;letter-spacing:.2em;color:var(--gold);">WEDS</p>
+      <div class="script">Sidha</div>
+    </section>
+
+    <section class="reveal" style="min-height:42vh;"><div class="banner"><p style="letter-spacing:.25em;font-size:.85rem;font-family:'Cinzel',serif;color:var(--gold);">THE CELEBRATIONS</p><div class="script">Auspicious Occasions</div></div></section>
+
+    <section class="reveal" style="min-height:60vh;">
+      <div class="events">
+        <article class="event-card">
+          <div><div class="script">Reception</div><p style="font-size:1.35rem;margin-top:8px;font-weight:600;">13th February 2027</p><p>Wednesday · 7:00 pm onwards</p><p style="margin-top:12px;font-size:.98rem;line-height:1.5;">Hongirana Convention Hall, Magadi Main Road, Chennenahalli, Bengaluru</p></div>
+          <div class="actions"><button class="btn" onclick="downloadICS('Reception','20261125T190000','20261125T220000')">Add to Calendar</button><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Hongirana+Convention+Hall+Magadi+Main+Road+Chennenahalli+Bengaluru">Directions</a></div>
+        </article>
+        <article class="event-card">
+          <div><div class="script">Muhurtham</div><p style="font-size:1.35rem;margin-top:8px;font-weight:600;">14th February 2027</p><p>Thursday · 8:30–9:30 am (Dhumar Lagna)</p><p style="margin-top:12px;font-size:.98rem;line-height:1.5;">Hongirana Convention Hall, Magadi Main Road, Chennenahalli, Bengaluru</p></div>
+          <div class="actions"><button class="btn" onclick="downloadICS('Muhurtham','20261126T083000','20261126T093000')">Add to Calendar</button><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Hongirana+Convention+Hall+Magadi+Main+Road+Chennenahalli+Bengaluru">Directions</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="families">
+        <div class="family-box"><h3 style="font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.15em;margin-bottom:8px;color:var(--maroon);">BRIDE'S FAMILY</h3><p style="font-weight:600;">Smt. Lakshmi &amp; Sri C. Suresh</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">No. 102, 7th Cross, 4th Block D Group, Ullaluppanahalli, Bengaluru - 56</p></div>
+        <div class="family-box"><h3 style="font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.15em;margin-bottom:8px;color:var(--maroon);">GROOM'S FAMILY</h3><p style="font-weight:600;">Smt. K.S. Rukmini &amp; Sri M.S. Krishnamurthy</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">Mallur, Nelamangala Tq, Bengaluru Rural District</p></div>
+      </div>
+      <p style="letter-spacing:.2em;font-size:.85rem;font-family:'Cinzel',serif;color:var(--gold);">WITH BEST COMPLIMENTS FROM</p>
+      <div class="script">Relatives &amp; Friends</div>
+    </section>
+  </main>
+
+  <script>
+    const doorOverlay=document.getElementById('doorOverlay');
+    let doorsOpened=false;
+    function openWeddingDoors(){
+      if(doorsOpened)return;
+      doorsOpened=true;
+      doorOverlay.classList.add('open');
+      document.body.classList.remove('doors-locked');
+    }
+    doorOverlay.addEventListener('click',openWeddingDoors);
+    doorOverlay.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openWeddingDoors();}
+    });
+
+    function showToast(msg){
+      const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'),2600);
+    }
+
+    const petalsEl=document.getElementById('petals');
+    for(let i=0;i<24;i++){const p=document.createElement('div');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(7+Math.random()*7)+'s';p.style.animationDelay=(-Math.random()*10)+'s';p.style.transform=`scale(${.7+Math.random()*.7})`;petalsEl.appendChild(p);}
+
+    const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.14});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    window.addEventListener('scroll',()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight||1;
+      document.documentElement.style.setProperty('--scroll',(window.scrollY/max).toFixed(3));
+      const hero=document.getElementById('hero');
+      if(hero){
+        const rect=hero.getBoundingClientRect();
+        const progress=Math.max(-1,Math.min(1,-rect.top/(rect.height||1)));
+        hero.style.setProperty('--hero-bg-offset',`${progress*24}px`);
+      }
+    },{passive:true});
+
+    let ctx=null,oscSa=null,oscPa=null,playing=false;
+    document.getElementById('audioBtn').addEventListener('click',()=>{
+      try{
+        if(!playing){ctx=new(window.AudioContext||window.webkitAudioContext)();const masterGain=ctx.createGain();masterGain.gain.value=.025;masterGain.connect(ctx.destination);oscSa=ctx.createOscillator();oscSa.type='sine';oscSa.frequency.value=130.81;oscSa.connect(masterGain);oscPa=ctx.createOscillator();oscPa.type='triangle';oscPa.frequency.value=196;const paGain=ctx.createGain();paGain.gain.value=.35;oscPa.connect(paGain).connect(masterGain);oscSa.start();oscPa.start();playing=true;document.getElementById('audioBtn').textContent='❚❚';showToast('Tanpura drone playing');}
+        else{if(oscSa)oscSa.stop();if(oscPa)oscPa.stop();if(ctx)ctx.close();playing=false;document.getElementById('audioBtn').textContent='♪';showToast('Audio paused');}
+      }catch(err){showToast('Audio unavailable in this browser');}
+    });
+
+    function downloadICS(title,start,end){
+      const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sidha & Ramya Wedding//EN','BEGIN:VEVENT',`SUMMARY:Sidha & Ramya Wedding - ${title}`,`DTSTART;TZID=Asia/Kolkata:${start}`,`DTEND;TZID=Asia/Kolkata:${end}`,'LOCATION:Hongirana Convention Hall, Magadi Main Road, Chennenahalli, Bengaluru','DESCRIPTION:Shubha Vivaha celebration of Sidha & Ramya.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`${title.toLowerCase()}-2026.ics`;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);showToast(`${title} calendar invite downloaded`);
+    }
+  </script>
+</body>
+</html>
