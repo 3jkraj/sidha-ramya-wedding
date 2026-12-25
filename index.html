@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIDHA &amp; RAMYA — Shubha Vivaha</title>
+  <title>SIDHARAJU &amp; RAMYA — Shubha Vivaha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
@@ -167,7 +167,9 @@
       width:100vw;
       margin-left:-50vw;
       min-height:100vh;
-      background:transparent;
+      background:
+        linear-gradient(rgba(251,243,238,.12),rgba(251,243,238,.12)),
+        url("images/temple_2.jpg") center 42%/cover no-repeat;
       overflow:hidden;
       justify-content:center;
       padding:clamp(48px,8vh,88px) 16px;
@@ -233,10 +235,6 @@
     .toast { position:fixed; left:50%; bottom:48px; transform:translateX(-50%) translateY(20px); background:var(--maroon); color:var(--gold-light); padding:10px 18px; border-radius:999px; border:1px solid var(--gold); font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em; opacity:0; pointer-events:none; transition:.3s ease; z-index:50; }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
-    @media(max-width:600px) {
-      main { width:calc(100% - 48px); }
-      .stud { width:18px; height:18px; }
-    }
     .namam-icon {
       display:block; width:68px; height:68px;
       transform:scale(1.55); transform-origin:center;
@@ -245,6 +243,91 @@
     .namam-frame img {
       display:block; width:68px; height:68px; object-fit:contain;
       transform:none; transform-origin:center; mix-blend-mode:multiply;
+    }
+    .caption-kicker {
+      letter-spacing:.22em;
+      font-size:.85rem;
+      font-family:'Cinzel',serif;
+      color:var(--gold);
+    }
+    @media(max-width:600px) {
+      main { width:calc(100% - 32px); padding-bottom:68px; }
+      section { min-height:78vh; padding:44px 12px 56px; }
+      section:not(#hero)::after {
+        bottom:14px;
+        left:20px;
+        right:20px;
+      }
+      #hero {
+        min-height:100vh;
+        min-height:100svh;
+        padding:48px 14px 60px;
+        background-position:center, center 38%;
+      }
+      .door-panel::before { inset:12px; border-width:1px; }
+      .door-plaque {
+        width:92vw;
+        max-height:calc(100vh - 32px);
+        overflow-y:auto;
+        padding:clamp(20px,6vw,30px) 16px;
+        border-radius:16px;
+      }
+      .door-plaque .namam-frame { margin-bottom:10px; }
+      .door-plaque .namam-frame img,
+      .namam-frame img { width:56px; height:56px; }
+      .plaque-names {
+        font-size:clamp(2.35rem,11vw,3.4rem);
+        margin:6px 0 10px;
+      }
+      .plaque-sub {
+        font-size:clamp(.62rem,2.7vw,.78rem);
+        letter-spacing:.14em;
+        margin-bottom:18px;
+      }
+      .knocker-btn { gap:10px; }
+      .knocker-ring { width:44px; height:44px; }
+      .tap-label { font-size:.66rem; letter-spacing:.14em; }
+      .namam-frame img { width:56px; height:56px; }
+      .monogram { font-size:clamp(3rem,13vw,4rem); }
+      .names-hero {
+        font-size:clamp(1.65rem,7vw,2.2rem);
+        letter-spacing:.12em;
+        margin-top:8px;
+      }
+      .names-hero span { font-size:clamp(1.7rem,7vw,2.2rem); }
+      #hero > p { letter-spacing:.16em !important; font-size:.9rem; }
+      .scroll-cue {
+        margin-top:24px;
+        padding:9px 18px;
+        font-size:.72rem;
+      }
+      .parallax-box { padding:34px 18px; }
+      .card-photo-wrap { padding:14px; }
+      .card-photo { border-radius:18px; }
+      .card-photo .img-slot { border-radius:14px; }
+      .card-photo .caption { padding:16px 12px; }
+      .caption-kicker { font-size:.68rem; letter-spacing:.12em; }
+      .events { grid-template-columns:minmax(0,1fr); gap:16px; }
+      .event-card { padding:24px 18px; }
+      .actions { gap:8px; }
+      .btn { min-height:44px; padding:10px 13px; font-size:.65rem; }
+      .families { grid-template-columns:minmax(0,1fr); gap:14px; }
+      .family-box { padding:20px 16px; overflow-wrap:anywhere; }
+      .border-strip { height:22px; }
+      .audio-btn { width:44px; height:44px; right:12px; bottom:32px; }
+      .toast {
+        bottom:36px;
+        width:max-content;
+        max-width:calc(100% - 32px);
+        text-align:center;
+      }
+    }
+    @media(max-height:560px) {
+      .door-plaque { padding-top:16px; padding-bottom:16px; }
+      .door-plaque .namam-frame { display:none; }
+      .plaque-names { font-size:clamp(2.2rem,8vh,3.4rem); }
+      .plaque-sub { margin-bottom:12px; }
+      .knocker-ring { width:38px; height:38px; }
     }
   </style>
 </head>
@@ -262,8 +345,8 @@
     </div>
     <div class="door-plaque">
       <div class="namam-frame"><img src="images/kumkum.jpg" alt="Kumkum namam emblem"></div>
-      <h2 class="plaque-names">Sidha <span>&amp;</span> Ramya</h2>
-      <p class="plaque-sub">SHUBHA VIVAHA · 26 · 11 · 2026</p>
+      <h2 class="plaque-names">Sidharaju <span>&amp;</span> Ramya</h2>
+      <p class="plaque-sub">SHUBHA VIVAHA · 14 · 02 · 2027</p>
       <button type="button" class="knocker-btn" id="openDoorsBtn" aria-label="Open doors">
         <span class="knocker-ring" aria-hidden="true"></span>
         <span class="tap-label">TAP TO OPEN THE DOORS</span>
@@ -285,7 +368,7 @@
     <section id="hero">
       <div class="namam-frame"><img src="images/kumkum.jpg" alt="Kumkum namam emblem"></div>
       <div class="monogram">SR</div>
-      <h1 class="names-hero">SIDHA <span>and</span> RAMYA</h1>
+      <h1 class="names-hero">SIDHARAJU <span>and</span> RAMYA</h1>
       <p style="letter-spacing:.28em;margin-top:10px;font-weight:600;color:var(--ink);">13 · 02 · 2027</p>
       <a class="scroll-cue" href="#blessings">SCROLL ↓</a>
     </section>
@@ -304,11 +387,11 @@
       <div class="card-photo-wrap">
         <div class="card-photo">
           <div class="img-slot">
-            <img src="images/couple.jpg" alt="Sidha and Ramya" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+            <img src="images/couple.jpg" alt="Sidharaju and Ramya" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
           </div>
           <div class="caption">
-            <p style="letter-spacing:.22em;font-size:.85rem;font-family:'Cinzel',serif;color:var(--gold);">TOGETHER, A BEAUTIFUL BEGINNING</p>
-            <div class="script">Sidha &amp; Ramya</div>
+            <p class="caption-kicker">TOGETHER, A BEAUTIFUL BEGINNING</p>
+            <div class="script">Sidharaju &amp; Ramya</div>
           </div>
         </div>
       </div>
@@ -318,9 +401,11 @@
       <p style="letter-spacing:.25em;font-size:.9rem;font-family:'Cinzel',serif;color:var(--gold);">SHUBHA VIVAHA</p>
       <p style="max-width:560px;margin:16px 0 22px;font-size:1.25rem;line-height:1.6;">Solicit your gracious presence with your family and friends on the auspicious occasion of the marriage of their daughter</p>
       <div class="script">Ramya</div>
-      <p style="font-size:1rem;opacity:.88;">(D/o Smt. Lakshmi &amp; Sri C. Suresh)</p>
+      <p style="font-size:1rem;opacity:.88;">(D/o Smt. Jayalakshmi &amp; Sri Krishna T C)</p>
       <p style="font-family:'Cinzel',serif;margin:16px 0;letter-spacing:.2em;color:var(--gold);">WEDS</p>
-      <div class="script">Sidha</div>
+      <div class="script">Sidharaju</div>
+      <p style="font-size:1rem;opacity:.88;">(S/o Smt. Nagamma &amp; Sri Gangaiah)</p>
+
     </section>
 
     <section class="reveal" style="min-height:42vh;"><div class="banner"><p style="letter-spacing:.25em;font-size:.85rem;font-family:'Cinzel',serif;color:var(--gold);">THE CELEBRATIONS</p><div class="script">Auspicious Occasions</div></div></section>
@@ -328,20 +413,20 @@
     <section class="reveal" style="min-height:60vh;">
       <div class="events">
         <article class="event-card">
-          <div><div class="script">Reception</div><p style="font-size:1.35rem;margin-top:8px;font-weight:600;">13th February 2027</p><p>Wednesday · 7:00 pm onwards</p><p style="margin-top:12px;font-size:.98rem;line-height:1.5;">Hongirana Convention Hall, Magadi Main Road, Chennenahalli, Bengaluru</p></div>
-          <div class="actions"><button class="btn" onclick="downloadICS('Reception','20261125T190000','20261125T220000')">Add to Calendar</button><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Hongirana+Convention+Hall+Magadi+Main+Road+Chennenahalli+Bengaluru">Directions</a></div>
+          <div><div class="script">Reception</div><p style="font-size:1.35rem;margin-top:8px;font-weight:600;">13th February 2027</p><p>Saturday · 7:00 pm onwards</p><p style="margin-top:12px;font-size:.98rem;line-height:1.5;">Gangadhareshwara Kalyana Mantapa Yediyur hobli,Yediyur temple road,kunigal, taluk, Yadiyur, Karnataka 572142</p></div>
+          <div class="actions"><button class="btn" onclick="downloadICS('Reception','20261125T190000','20261125T220000')">Add to Calendar</button><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/w37Ki5oWK2pGxASr9?g_st=aw">Directions</a></div>
         </article>
         <article class="event-card">
-          <div><div class="script">Muhurtham</div><p style="font-size:1.35rem;margin-top:8px;font-weight:600;">14th February 2027</p><p>Thursday · 8:30–9:30 am (Dhumar Lagna)</p><p style="margin-top:12px;font-size:.98rem;line-height:1.5;">Hongirana Convention Hall, Magadi Main Road, Chennenahalli, Bengaluru</p></div>
-          <div class="actions"><button class="btn" onclick="downloadICS('Muhurtham','20261126T083000','20261126T093000')">Add to Calendar</button><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Hongirana+Convention+Hall+Magadi+Main+Road+Chennenahalli+Bengaluru">Directions</a></div>
+          <div><div class="script">Muhurtham</div><p style="font-size:1.35rem;margin-top:8px;font-weight:600;">14th February 2027</p><p>Sunday · 9:20–10:20 am (Dhumar Lagna)</p><p style="margin-top:12px;font-size:.98rem;line-height:1.5;">Gangadhareshwara Kalyana Mantapa Yediyur hobli,Yediyur temple road,kunigal, taluk, Yadiyur, Karnataka 572142</p></div>
+          <div class="actions"><button class="btn" onclick="downloadICS('Muhurtham','20261126T083000','20261126T093000')">Add to Calendar</button><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/w37Ki5oWK2pGxASr9?g_st=aw">Directions</a></div>
         </article>
       </div>
     </section>
 
     <section class="reveal">
       <div class="families">
-        <div class="family-box"><h3 style="font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.15em;margin-bottom:8px;color:var(--maroon);">BRIDE'S FAMILY</h3><p style="font-weight:600;">Smt. Lakshmi &amp; Sri C. Suresh</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">No. 102, 7th Cross, 4th Block D Group, Ullaluppanahalli, Bengaluru - 56</p></div>
-        <div class="family-box"><h3 style="font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.15em;margin-bottom:8px;color:var(--maroon);">GROOM'S FAMILY</h3><p style="font-weight:600;">Smt. K.S. Rukmini &amp; Sri M.S. Krishnamurthy</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">Mallur, Nelamangala Tq, Bengaluru Rural District</p></div>
+        <div class="family-box"><h3 style="font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.15em;margin-bottom:8px;color:var(--maroon);">BRIDE'S FAMILY</h3><p style="font-weight:600;">Smt. Jayalakshmi &amp; Sri Krishna T C</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">N0 144, 7th cross, Marakandeshwara Layout, Bengalore - 91</p></div>
+        <div class="family-box"><h3 style="font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.15em;margin-bottom:8px;color:var(--maroon);">GROOM'S FAMILY</h3><p style="font-weight:600;">Smt. Nagamma &amp; Sri Gangaiah</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">Kadashetthalli Village, Amruturu Hobli, Kunigal Taluk,Tumkuru District</p></div>
       </div>
       <p style="letter-spacing:.2em;font-size:.85rem;font-family:'Cinzel',serif;color:var(--gold);">WITH BEST COMPLIMENTS FROM</p>
       <div class="script">Relatives &amp; Friends</div>
@@ -393,7 +478,7 @@
     });
 
     function downloadICS(title,start,end){
-      const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sidha & Ramya Wedding//EN','BEGIN:VEVENT',`SUMMARY:Sidha & Ramya Wedding - ${title}`,`DTSTART;TZID=Asia/Kolkata:${start}`,`DTEND;TZID=Asia/Kolkata:${end}`,'LOCATION:Hongirana Convention Hall, Magadi Main Road, Chennenahalli, Bengaluru','DESCRIPTION:Shubha Vivaha celebration of Sidha & Ramya.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sidharaju & Ramya Wedding//EN','BEGIN:VEVENT',`SUMMARY:Sidha & Ramya Wedding - ${title}`,`DTSTART;TZID=Asia/Kolkata:${start}`,`DTEND;TZID=Asia/Kolkata:${end}`,'LOCATION:Hongirana Convention Hall, Magadi Main Road, Chennenahalli, Bengaluru','DESCRIPTION:Shubha Vivaha celebration of Sidha & Ramya.','END:VEVENT','END:VCALENDAR'].join('\r\n');
       const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`${title.toLowerCase()}-2026.ics`;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);showToast(`${title} calendar invite downloaded`);
     }
   </script>
