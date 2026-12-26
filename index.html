@@ -190,7 +190,7 @@
         0 4px 14px rgba(74,20,20,.38);
     }
     .names-hero span { display:block; font-family:'Great Vibes',cursive; font-size:clamp(1.8rem,4vw,2.5rem); letter-spacing:0; color:var(--gold); }
-    .scroll-cue { position:relative; top:488px; margin-top:288px; padding:10px 24px; border:1px solid var(--gold); border-radius:999px; text-decoration:none; color:var(--maroon); font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:.2em; background:rgba(255,255,255,.45); animation:pulse 2.2s ease-in-out infinite; }
+    .scroll-cue { position:relative; top:500px; margin-top:288px; padding:10px 24px; border:1px solid var(--gold); border-radius:999px; text-decoration:none; color:var(--maroon); font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:.2em; background:rgba(255,255,255,.45); animation:pulse 2.2s ease-in-out infinite; }
     @keyframes pulse { 0%,100% { transform:translateY(0); } 50% { transform:translateY(6px); } }
 
     .parallax-box { width:100%; max-width:640px; padding:56px 24px; border-radius:20px; background:linear-gradient(rgba(251,246,240,.86),rgba(251,246,240,.94)),radial-gradient(circle at top,#e7be7c,#b97d3a 70%); border:1px solid rgba(184,137,59,.5); box-shadow:0 20px 44px rgba(59,36,25,.1); transform:translateY(calc((var(--scroll,0) - .5) * -32px)); transition:transform .08s linear; }
@@ -227,12 +227,70 @@
       padding:32px 24px;
       box-shadow:0 14px 32px rgba(59,36,25,.12);
     }
+    .countdown-section { min-height:0; padding:28px 16px 42px; }
+    .countdown-card {
+      width:min(620px,100%);
+      padding:20px 18px;
+      border:1px solid rgba(184,137,59,.62);
+      border-radius:16px;
+      background:linear-gradient(rgba(255,250,244,.88),rgba(255,250,244,.92)),url("images/temple_1.jpg") center/cover no-repeat;
+      box-shadow:0 14px 32px rgba(59,36,25,.12);
+    }
+    .countdown-units { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:14px; }
+    .countdown-unit { padding:10px 6px; border:1px solid rgba(184,137,59,.42); border-radius:10px; background:rgba(255,255,255,.6); }
+    .countdown-value { display:block; color:var(--maroon); font-family:'Cinzel',serif; font-size:clamp(1.5rem,5vw,2.4rem); line-height:1.1; }
+    .countdown-label { display:block; margin-top:4px; color:var(--gold); font-family:'Cinzel',serif; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; }
+    .countdown-message { margin-top:12px; font-size:1.1rem; color:var(--maroon); }
+    .countdown-units[hidden], .countdown-message[hidden] { display:none; }
     .actions { margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
     .btn { padding:10px 16px; border:1px solid var(--gold); border-radius:999px; background:rgba(255,250,244,.72); color:var(--maroon); text-decoration:none; font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:.12em; cursor:pointer; }
+    .directions-btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height:48px;
+      padding:12px 18px;
+      border-color:var(--maroon);
+      background:var(--maroon);
+      color:var(--gold-light);
+      box-shadow:0 4px 12px rgba(74,20,20,.2);
+      transition:background-color .2s ease,box-shadow .2s ease;
+    }
+    .directions-btn:hover { background:#651c1c; box-shadow:0 6px 16px rgba(74,20,20,.28); }
+    .directions-btn:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .directions-btn svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; flex-shrink:0; }
     .families { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; width:100%; margin-bottom:32px; }
     .family-box { padding:24px 20px; border:1px solid rgba(184,137,59,.5); border-radius:16px; background:rgba(255,255,255,.72); box-shadow:0 10px 24px rgba(59,36,25,.06); }
+    .family-title { margin:0 0 8px; font-family:'Cinzel',serif; font-size:.95rem; letter-spacing:.15em; }
+    .family-name { font-weight:600; }
+    .bride-family .family-title, .bride-family .family-name { color:#7b1e2b; }
+    .groom-family .family-title, .groom-family .family-name { color:#7b1e2b; }
+    .closing-section { min-height:0; padding:48px 16px 56px; }
+    .closing-banner {
+      width:min(560px,100%);
+      padding:18px 20px;
+      border:1px solid rgba(184,137,59,.62);
+      border-radius:14px;
+      background:rgba(255,250,244,.92);
+      box-shadow:0 10px 24px rgba(59,36,25,.1);
+    }
+    .closing-kicker { color:#80521b; font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:.14em; }
+    .closing-banner .script { color:var(--maroon); font-size:clamp(2rem,5vw,3rem); text-shadow:0 1px 4px rgba(184,137,59,.35); }
     .reveal { opacity:0; transform:translateY(28px); transition:opacity .8s ease,transform .8s ease; }
     .reveal.visible { opacity:1; transform:translateY(0); }
+    .closing-section.visible .family-box,
+    .closing-section.visible .closing-banner { animation:closing-rise .65s ease-out both; }
+    .closing-section.visible .groom-family { animation-delay:.15s; }
+    .closing-section.visible .closing-banner { animation-delay:.3s; }
+    @keyframes closing-rise {
+      from { opacity:0; transform:translateY(14px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .closing-section, .closing-section.visible { transition:none; transform:none; }
+      .closing-section .family-box, .closing-section .closing-banner { animation:none; }
+    }
     .toast { position:fixed; left:50%; bottom:48px; transform:translateX(-50%) translateY(20px); background:var(--maroon); color:var(--gold-light); padding:10px 18px; border-radius:999px; border:1px solid var(--gold); font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em; opacity:0; pointer-events:none; transition:.3s ease; z-index:50; }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
@@ -300,8 +358,8 @@
       .names-hero span { font-size:clamp(1.7rem,7vw,2.2rem); }
       #hero > p { letter-spacing:.16em !important; font-size:.9rem; }
       .scroll-cue {
-        top:20px;
-        margin-top:26px;
+        top:40px;
+        margin-top:70px;
         padding:9px 18px;
         font-size:.72rem;
       }
@@ -313,10 +371,22 @@
       .caption-kicker { font-size:.68rem; letter-spacing:.12em; }
       .events { grid-template-columns:minmax(0,1fr); gap:16px; }
       .event-card { padding:24px 18px; }
+      .countdown-section { min-height:0; padding:14px 12px 28px; }
+      .countdown-card { padding:12px 10px; }
+      .countdown-card .script { font-size:1.7rem; line-height:1.15; }
+      .countdown-units { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-top:10px; }
+      .countdown-unit { padding:8px 2px; border-radius:8px; }
+      .countdown-value { font-size:clamp(1.05rem,5vw,1.4rem); }
+      .countdown-label { font-size:.48rem; letter-spacing:.02em; }
       .actions { gap:8px; }
       .btn { min-height:44px; padding:10px 13px; font-size:.65rem; }
+      .directions-btn { min-height:48px; padding:12px 16px; }
       .families { grid-template-columns:minmax(0,1fr); gap:14px; }
       .family-box { padding:20px 16px; overflow-wrap:anywhere; }
+      .closing-section { padding:30px 12px 48px; }
+      .closing-banner { padding:14px 12px; }
+      .closing-kicker { font-size:.68rem; letter-spacing:.1em; }
+      .closing-banner .script { font-size:clamp(2rem,9vw,2.6rem); }
       .border-strip { height:22px; }
       .audio-btn { width:44px; height:44px; right:12px; bottom:32px; }
       .toast {
@@ -380,9 +450,11 @@
 
     <section id="blessings" class="reveal">
       <div class="parallax-box">
-        <p style="font-size:1.3rem;line-height:2.1;color:var(--maroon);">
-          ॥ ಶ್ರೀ ಆಂಜನೇಯಸ್ವಾಮಿ ಪ್ರಸನ್ನಃ ॥<br>
+        <p style="font-size:0.9rem;line-height:2.1;color:var(--maroon);">
+          ॥ ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನಃ ॥<br>
+          ॥ ಶ್ರೀ ಹೊನ್ನಾಳಮ್ಮ ದೇವಿ ಪ್ರಸನ್ನಃ ॥<br>
           ॥ ಶ್ರೀ ಲಕ್ಷ್ಮೀ ದೇವೀ ಪ್ರಸನ್ನಃ ॥<br>
+          ॥ ಶ್ರೀ ಕಾಲಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನಃ ॥<br>
           ॥ ಶ್ರೀ ರಂಗನಾಥ ಸ್ವಾಮಿ ಪ್ರಸನ್ನಃ ॥
         </p>
       </div>
@@ -419,22 +491,38 @@
       <div class="events">
         <article class="event-card">
           <div><div class="script">Reception</div><p style="font-size:1.35rem;margin-top:8px;font-weight:600;">13th February 2027</p><p>Saturday · 7:00 pm onwards</p><p style="margin-top:12px;font-size:.98rem;line-height:1.5;">Gangadhareshwara Kalyana Mantapa Yediyur hobli,Yediyur temple road,kunigal, taluk, Yadiyur, Karnataka 572142</p></div>
-          <div class="actions"><button class="btn" onclick="downloadICS('Reception','20261125T190000','20261125T220000')">Add to Calendar</button><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/w37Ki5oWK2pGxASr9?g_st=aw">Directions</a></div>
+          <div class="actions"><button class="btn" onclick="openGoogleCalendar('Reception','20270213T190000','20270213T210000')">Add to Calendar</button><a class="btn directions-btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/w37Ki5oWK2pGxASr9?g_st=aw"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Get Directions</a></div>
         </article>
         <article class="event-card">
           <div><div class="script">Muhurtham</div><p style="font-size:1.35rem;margin-top:8px;font-weight:600;">14th February 2027</p><p>Sunday · 9:20–10:20 am (Dhumar Lagna)</p><p style="margin-top:12px;font-size:.98rem;line-height:1.5;">Gangadhareshwara Kalyana Mantapa Yediyur hobli,Yediyur temple road,kunigal, taluk, Yadiyur, Karnataka 572142</p></div>
-          <div class="actions"><button class="btn" onclick="downloadICS('Muhurtham','20261126T083000','20261126T093000')">Add to Calendar</button><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/w37Ki5oWK2pGxASr9?g_st=aw">Directions</a></div>
+          <div class="actions"><button class="btn" onclick="openGoogleCalendar('Muhurtham','20270214T092000','20270214T102000')">Add to Calendar</button><a class="btn directions-btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/w37Ki5oWK2pGxASr9?g_st=aw"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Get Directions</a></div>
         </article>
       </div>
     </section>
 
-    <section class="reveal">
-      <div class="families">
-        <div class="family-box"><h3 style="font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.15em;margin-bottom:8px;color:var(--maroon);">BRIDE'S FAMILY</h3><p style="font-weight:600;">Smt. Jayalakshmi &amp; Sri Krishna T C</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">N0 144, 7th cross, Marakandeshwara Layout, Bengalore - 91</p></div>
-        <div class="family-box"><h3 style="font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.15em;margin-bottom:8px;color:var(--maroon);">GROOM'S FAMILY</h3><p style="font-weight:600;">Smt. Nagamma &amp; Sri Gangaiah</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">Kadashetthalli Village, Amruturu Hobli, Kunigal Taluk,Tumkuru District</p></div>
+    <section class="reveal countdown-section">
+      <div class="countdown-card">
+        <p style="letter-spacing:.2em;font-size:.8rem;font-family:'Cinzel',serif;color:var(--gold);">14 · 02 · 2027</p>
+        <h2 class="script">Muhurtham Begins In</h2>
+        <div class="countdown-units" id="countdownTimer" role="timer" aria-label="Countdown to the Muhurtham on 14 February 2027 at 9:20 AM India time">
+          <div class="countdown-unit"><span class="countdown-value" id="countdownDays">0</span><span class="countdown-label">Days</span></div>
+          <div class="countdown-unit"><span class="countdown-value" id="countdownHours">00</span><span class="countdown-label">Hours</span></div>
+          <div class="countdown-unit"><span class="countdown-value" id="countdownMinutes">00</span><span class="countdown-label">Minutes</span></div>
+          <div class="countdown-unit"><span class="countdown-value" id="countdownSeconds">00</span><span class="countdown-label">Seconds</span></div>
+        </div>
+        <p class="countdown-message" id="countdownMessage" aria-live="polite" hidden>The Muhurtham has begun!</p>
       </div>
-      <p style="letter-spacing:.2em;font-size:.85rem;font-family:'Cinzel',serif;color:var(--gold);">WITH BEST COMPLIMENTS FROM</p>
-      <div class="script">Relatives &amp; Friends</div>
+    </section>
+
+    <section class="reveal closing-section">
+      <div class="families">
+        <div class="family-box bride-family"><h3 class="family-title">BRIDE'S FAMILY</h3><p class="family-name">Smt. Jayalakshmi &amp; Sri Krishna T C</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">N0 144, 7th cross, Marakandeshwara Layout, Bengalore - 91</p></div>
+        <div class="family-box groom-family"><h3 class="family-title">GROOM'S FAMILY</h3><p class="family-name">Smt. Nagamma &amp; Sri Gangaiah</p><p style="font-size:.95rem;opacity:.85;margin-top:4px;">Kadashetthalli Village, Amruturu Hobli, Kunigal Taluk,Tumkuru District</p></div>
+      </div>
+      <div class="closing-banner">
+        <p class="closing-kicker">WITH BEST COMPLIMENTS FROM</p>
+        <div class="script">Relatives &amp; Friends</div>
+      </div>
     </section>
   </main>
 
@@ -463,6 +551,33 @@
 
     const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.14});
     document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    const countdownTarget=new Date('2027-02-14T09:20:00+05:30').getTime();
+    const countdownTimer=document.getElementById('countdownTimer');
+    const countdownMessage=document.getElementById('countdownMessage');
+    function updateCountdown(){
+      const remainingMilliseconds=countdownTarget-Date.now();
+      if(remainingMilliseconds<=0){
+        countdownTimer.hidden=true;
+        countdownMessage.hidden=false;
+        return false;
+      }
+      const remainingSeconds=Math.floor(remainingMilliseconds/1000);
+      const days=Math.floor(remainingSeconds/86400);
+      const hours=Math.floor((remainingSeconds%86400)/3600);
+      const minutes=Math.floor((remainingSeconds%3600)/60);
+      const seconds=remainingSeconds%60;
+      document.getElementById('countdownDays').textContent=String(days);
+      document.getElementById('countdownHours').textContent=String(hours).padStart(2,'0');
+      document.getElementById('countdownMinutes').textContent=String(minutes).padStart(2,'0');
+      document.getElementById('countdownSeconds').textContent=String(seconds).padStart(2,'0');
+      return true;
+    }
+    if(updateCountdown()){
+      const countdownInterval=window.setInterval(()=>{
+        if(!updateCountdown())window.clearInterval(countdownInterval);
+      },1000);
+    }
 
     window.addEventListener('scroll',()=>{
       const max=document.documentElement.scrollHeight-window.innerHeight||1;
@@ -507,9 +622,16 @@
       else startBackgroundMusic(true);
     });
 
-    function downloadICS(title,start,end){
-      const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sidharaju & Ramya Wedding//EN','BEGIN:VEVENT',`SUMMARY:Sidha & Ramya Wedding - ${title}`,`DTSTART;TZID=Asia/Kolkata:${start}`,`DTEND;TZID=Asia/Kolkata:${end}`,'LOCATION:Hongirana Convention Hall, Magadi Main Road, Chennenahalli, Bengaluru','DESCRIPTION:Shubha Vivaha celebration of Sidha & Ramya.','END:VEVENT','END:VCALENDAR'].join('\r\n');
-      const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`${title.toLowerCase()}-2026.ics`;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);showToast(`${title} calendar invite downloaded`);
+    function openGoogleCalendar(title,start,end){
+      const params=new URLSearchParams({
+        action:'TEMPLATE',
+        text:`Sidharaju & Ramya Wedding - ${title}`,
+        dates:`${start}/${end}`,
+        ctz:'Asia/Kolkata',
+        details:'Shubha Vivaha celebration of Sidharaju & Ramya.',
+        location:'Gangadhareshwara Kalyana Mantapa, Yediyur Hobli, Yediyur Temple Road, Kunigal Taluk, Yadiyur, Karnataka 572142'
+      });
+      window.open(`https://calendar.google.com/calendar/render?${params.toString()}`,'_blank','noopener,noreferrer');
     }
   </script>
 </body>
