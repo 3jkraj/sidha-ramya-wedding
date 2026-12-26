@@ -172,8 +172,9 @@
         url("images/temple_2.jpg") center 42%/cover no-repeat;
       overflow:hidden;
       justify-content:center;
-      padding:clamp(48px,8vh,88px) 16px;
+      padding:clamp(40px,7vh,76px) 16px clamp(56px,11vh,112px);
     }
+    #hero .namam-frame img { width:84px; height:84px; }
     .script { font-family:'Great Vibes',cursive; font-size:clamp(2.2rem,5vw,3.4rem); color:var(--maroon); line-height:1.25; }
     .monogram { font-family:'Cinzel',serif; font-size:clamp(3rem,8vw,5.2rem); letter-spacing:.14em; color:var(--gold); text-shadow:0 2px 10px rgba(184,137,59,.2); }
     .names-hero {
@@ -189,7 +190,7 @@
         0 4px 14px rgba(74,20,20,.38);
     }
     .names-hero span { display:block; font-family:'Great Vibes',cursive; font-size:clamp(1.8rem,4vw,2.5rem); letter-spacing:0; color:var(--gold); }
-    .scroll-cue { margin-top:34px; padding:10px 24px; border:1px solid var(--gold); border-radius:999px; text-decoration:none; color:var(--maroon); font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:.2em; background:rgba(255,255,255,.45); animation:pulse 2.2s ease-in-out infinite; }
+    .scroll-cue { position:relative; top:488px; margin-top:288px; padding:10px 24px; border:1px solid var(--gold); border-radius:999px; text-decoration:none; color:var(--maroon); font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:.2em; background:rgba(255,255,255,.45); animation:pulse 2.2s ease-in-out infinite; }
     @keyframes pulse { 0%,100% { transform:translateY(0); } 50% { transform:translateY(6px); } }
 
     .parallax-box { width:100%; max-width:640px; padding:56px 24px; border-radius:20px; background:linear-gradient(rgba(251,246,240,.86),rgba(251,246,240,.94)),radial-gradient(circle at top,#e7be7c,#b97d3a 70%); border:1px solid rgba(184,137,59,.5); box-shadow:0 20px 44px rgba(59,36,25,.1); transform:translateY(calc((var(--scroll,0) - .5) * -32px)); transition:transform .08s linear; }
@@ -261,9 +262,11 @@
       #hero {
         min-height:100vh;
         min-height:100svh;
-        padding:48px 14px 60px;
+        padding:48px 14px 100px;
         background-position:center, center 38%;
       }
+      #hero .namam-frame { margin-bottom:12px; }
+      #hero .namam-frame img { width:76px; height:76px; }
       .door-panel::before { inset:12px; border-width:1px; }
       .door-plaque {
         width:92vw;
@@ -288,7 +291,7 @@
       .knocker-ring { width:44px; height:44px; }
       .tap-label { font-size:.66rem; letter-spacing:.14em; }
       .namam-frame img { width:56px; height:56px; }
-      .monogram { font-size:clamp(3rem,13vw,4rem); }
+      .monogram { font-size:clamp(3rem,13vw,4rem); transform:translateY(-10px); }
       .names-hero {
         font-size:clamp(1.65rem,7vw,2.2rem);
         letter-spacing:.12em;
@@ -297,7 +300,8 @@
       .names-hero span { font-size:clamp(1.7rem,7vw,2.2rem); }
       #hero > p { letter-spacing:.16em !important; font-size:.9rem; }
       .scroll-cue {
-        margin-top:24px;
+        top:20px;
+        margin-top:26px;
         padding:9px 18px;
         font-size:.72rem;
       }
@@ -361,15 +365,16 @@
   </div>
   <div class="petals" id="petals" aria-hidden="true"></div>
   <div class="border-strip" aria-hidden="true"></div>
-  <button class="audio-btn" id="audioBtn" title="Toggle Tanpura Drone" aria-label="Toggle Tanpura Drone">♪</button>
+  <button class="audio-btn" id="audioBtn" title="Play background music" aria-label="Play background music">♪</button>
+  <audio id="backgroundMusic" src="music/invitation_music_1.mp4" loop preload="auto"></audio>
   <div class="toast" id="toast"></div>
 
   <main>
     <section id="hero">
       <div class="namam-frame"><img src="images/kumkum.jpg" alt="Kumkum namam emblem"></div>
       <div class="monogram">SR</div>
-      <h1 class="names-hero">SIDHARAJU <span>and</span> RAMYA</h1>
-      <p style="letter-spacing:.28em;margin-top:10px;font-weight:600;color:var(--ink);">13 · 02 · 2027</p>
+      <h1 class="names-hero">SIDHARAJU <span>&</span> RAMYA</h1>
+      <p style="letter-spacing:.28em;margin-top:10px;font-weight:600;color:var(--ink);">14 · 02 · 2027</p>
       <a class="scroll-cue" href="#blessings">SCROLL ↓</a>
     </section>
 
@@ -441,6 +446,7 @@
       doorsOpened=true;
       doorOverlay.classList.add('open');
       document.body.classList.remove('doors-locked');
+      startBackgroundMusic();
     }
     doorOverlay.addEventListener('click',openWeddingDoors);
     doorOverlay.addEventListener('keydown',e=>{
@@ -469,12 +475,36 @@
       }
     },{passive:true});
 
-    let ctx=null,oscSa=null,oscPa=null,playing=false;
-    document.getElementById('audioBtn').addEventListener('click',()=>{
+    const audioBtn=document.getElementById('audioBtn');
+    const backgroundMusic=document.getElementById('backgroundMusic');
+    let playing=false;
+    function updateAudioButton(){
+      const label=playing?'Pause background music':'Play background music';
+      audioBtn.textContent=playing?'❚❚':'♪';
+      audioBtn.title=label;
+      audioBtn.setAttribute('aria-label',label);
+    }
+    async function startBackgroundMusic(showPlayingToast=false){
       try{
-        if(!playing){ctx=new(window.AudioContext||window.webkitAudioContext)();const masterGain=ctx.createGain();masterGain.gain.value=.025;masterGain.connect(ctx.destination);oscSa=ctx.createOscillator();oscSa.type='sine';oscSa.frequency.value=130.81;oscSa.connect(masterGain);oscPa=ctx.createOscillator();oscPa.type='triangle';oscPa.frequency.value=196;const paGain=ctx.createGain();paGain.gain.value=.35;oscPa.connect(paGain).connect(masterGain);oscSa.start();oscPa.start();playing=true;document.getElementById('audioBtn').textContent='❚❚';showToast('Tanpura drone playing');}
-        else{if(oscSa)oscSa.stop();if(oscPa)oscPa.stop();if(ctx)ctx.close();playing=false;document.getElementById('audioBtn').textContent='♪';showToast('Audio paused');}
-      }catch(err){showToast('Audio unavailable in this browser');}
+        await backgroundMusic.play();
+        playing=true;
+        updateAudioButton();
+        if(showPlayingToast)showToast('Background music playing');
+      }catch{
+        playing=false;
+        updateAudioButton();
+        showToast('Audio unavailable in this browser');
+      }
+    }
+    function pauseBackgroundMusic(){
+      backgroundMusic.pause();
+      playing=false;
+      updateAudioButton();
+      showToast('Audio paused');
+    }
+    audioBtn.addEventListener('click',()=>{
+      if(!backgroundMusic.paused)pauseBackgroundMusic();
+      else startBackgroundMusic(true);
     });
 
     function downloadICS(title,start,end){
